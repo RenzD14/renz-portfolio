@@ -1,0 +1,374 @@
+/* ========================================
+   RESET
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   PAGE
+======================================== */
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+
+    font-family: Arial, sans-serif;
+
+    background: #0a0a0f;
+    color: #f5f5f5;
+}
+
+
+/* ========================================
+   MAIN CONTAINER
+======================================== */
+
+.todo-container {
+    width: 100%;
+    max-width: 650px;
+
+    padding: 35px;
+
+    background: #111118;
+
+    border: 1px solid #292934;
+    border-radius: 16px;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.todo-header {
+    margin-bottom: 30px;
+}
+
+.todo-header p {
+    color: #00ff9d;
+
+    font-family: monospace;
+
+    margin-bottom: 10px;
+}
+
+.todo-header h1 {
+    font-size: 2.5rem;
+
+    margin-bottom: 8px;
+}
+
+.todo-header span {
+    color: #888;
+}
+
+
+/* ========================================
+   INPUT AREA
+======================================== */
+
+.todo-input-container {
+    display: flex;
+
+    gap: 10px;
+}
+
+#todo-input {
+    flex: 1;
+
+    padding: 15px;
+
+    border: 1px solid #333;
+    border-radius: 8px;
+
+    background: #0a0a0f;
+
+    color: white;
+
+    outline: none;
+
+    font-size: 1rem;
+}
+
+#todo-input:focus {
+    border-color: #00ff9d;
+
+    box-shadow: 0 0 0 2px rgba(0, 255, 157, 0.1);
+}
+
+
+/* ========================================
+   ADD BUTTON
+======================================== */
+
+#add-btn {
+    padding: 15px 20px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #00ff9d;
+
+    color: #08080c;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+#add-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(0, 255, 157, 0.2);
+}
+
+#add-btn:active {
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   TASK INFORMATION
+======================================== */
+
+.task-info {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin: 25px 0 15px;
+
+    color: #888;
+
+    font-size: 0.9rem;
+}
+
+#task-count {
+    color: #00ff9d;
+}
+
+#clear-btn {
+    background: none;
+
+    border: none;
+
+    color: #888;
+
+    cursor: pointer;
+}
+
+#clear-btn:hover {
+    color: #00ff9d;
+}
+
+
+/* ========================================
+   TASK LIST
+======================================== */
+
+#todo-list {
+    list-style: none;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+
+/* ========================================
+   TASK
+======================================== */
+
+.todo-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    background: #181820;
+
+    border: 1px solid #292934;
+
+    border-radius: 8px;
+
+    transition: 0.3s;
+}
+
+.todo-item:hover {
+    border-color: #00ff9d;
+
+    transform: translateX(3px);
+}
+
+
+/* Completed task */
+
+.todo-item.completed {
+    opacity: 0.5;
+}
+
+.todo-item.completed .task-text {
+    text-decoration: line-through;
+}
+
+
+/* ========================================
+   COMPLETE BUTTON
+======================================== */
+
+.complete-btn {
+    width: 22px;
+    height: 22px;
+
+    border: 2px solid #555;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+
+    transition: 0.2s;
+}
+
+.complete-btn:hover {
+    border-color: #00ff9d;
+}
+
+.todo-item.completed .complete-btn {
+    background: #00ff9d;
+
+    border-color: #00ff9d;
+}
+
+
+/* ========================================
+   TASK TEXT
+======================================== */
+
+.task-text {
+    flex: 1;
+
+    word-break: break-word;
+
+    color: #f5f5f5;
+}
+
+
+/* ========================================
+   DELETE BUTTON
+======================================== */
+
+.delete-btn {
+    background: none;
+
+    border: none;
+
+    color: #777;
+
+    font-size: 1.1rem;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.delete-btn:hover {
+    color: #ff5555;
+
+    transform: scale(1.1);
+}
+
+
+/* ========================================
+   EMPTY MESSAGE
+======================================== */
+
+.empty-message {
+    text-align: center;
+
+    padding: 40px 20px;
+
+    color: #666;
+}
+
+.empty-message span {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 2rem;
+
+    color: #00ff9d;
+}
+
+.empty-message p {
+    color: #aaa;
+
+    margin-bottom: 5px;
+}
+
+.empty-message small {
+    color: #666;
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .todo-container {
+        padding: 25px 20px;
+    }
+
+    .todo-header h1 {
+        font-size: 2rem;
+    }
+
+    .todo-input-container {
+        flex-direction: column;
+    }
+
+    #add-btn {
+        width: 100%;
+    }
+
+    .task-info {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 10px;
+    }
+}
